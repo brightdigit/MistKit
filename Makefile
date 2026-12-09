@@ -15,7 +15,7 @@ help:
 	@echo "  release-preflight   - Gate a release branch: CI, pins, build/test/lint"
 	@echo "  release-notes-draft - Write the ReleaseNotes.md section for the release"
 	@echo "  release-check       - Validate notes, README and pins before the release PR"
-	@echo "  See .claude/skills/release/SKILL.md for the full runbook."
+	@echo "  See .agents/skills/release/SKILL.md for the full runbook."
 	@echo ""
 	@echo "Lint tooling is pinned in mise.toml. Run 'mise install' once so"
 	@echo "Scripts/lint.sh can find swift-format, swiftlint, and periphery locally."

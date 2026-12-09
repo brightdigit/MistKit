@@ -7,7 +7,7 @@ Project-scoped agent memory for MistKit. This directory **replaces** any native 
 - One markdown file per fact worth remembering: decisions, constraints, gotchas, and context that is **not** derivable from the code or git history.
 - Each fact gets a one-line entry in this index (link + short summary).
 - Update or delete memory files that turn out to be wrong; do not leave stale entries.
-- Native/global stores may hold **exactly one** pointer memory: that project memories live in-repo at `.claude/memory/`.
+- Native/global stores may hold **exactly one** pointer memory: that project memories live in-repo at `.agents/memory/` (`.claude` symlinks to `.agents`).
 
 ## Index
 
@@ -68,3 +68,4 @@ Project-scoped agent memory for MistKit. This directory **replaces** any native 
 - [Examples: SwoopMistKit, no CelestraCloud](project_examples_swoopmistkit.md) — 2026-11-24: `Examples/BushelCloud` → `Examples/SwoopMistKit` (repo renamed; package still BushelCloud); `Examples/CelestraCloud` removed
 - [Change tracking is custom-zone only](project_change_tracking_custom_zones_only.md) — changes/zone and records/changes reject _defaultZone; confirmed 2026-11-24
 - [Web-auth token is paired with its API token](reference_web_auth_token_paired_with_api_token.md) — fresh tokens + stale `CLOUDKIT_API_TOKEN` secret still 421; refresh the pair together (2026-11-25)
+- [`.agents/` is canonical; `.claude` symlinks to `.agents`](project_agents_dir_canonical_claude_symlink.md) — mirrors `CLAUDE.md -> AGENTS.md`; keeps skills, docs, memory, and hooks unified in one tree

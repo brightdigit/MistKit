@@ -235,7 +235,7 @@ MistKit/
 
 **Zone selection on queries (issue #146):** `queryRecords` previously hard-coded `zoneID: .init(zoneName: "_defaultZone")` into the `records/query` body, making custom and shared zones unqueryable. The query path now takes an optional `zoneID: ZoneID? = nil`, threaded through the `Query` primitive, `queryAllRecords` (forwarded on every page), and `fetchExistingRecordNames`. This mirrors the existing `modifyRecords(_:atomic:zoneID:…)` parameter, and uses `ZoneID` rather than a bare `zoneName` string so shared zones can carry `ownerName`.
 
-`nil` means **omit the `zoneID` key entirely** and let CloudKit resolve the database's default zone — it is not a silent policy default in the sense of `.claude/memory/feedback_no_silent_policy_defaults.md` (no credential or attribution semantics ride on it), and it matches the `zoneID`/`desiredKeys`/`numbersAsStrings` request-option convention already used by `modifyRecords`. The `database:` parameter deliberately still has **no** default.
+`nil` means **omit the `zoneID` key entirely** and let CloudKit resolve the database's default zone — it is not a silent policy default in the sense of `.agents/memory/feedback_no_silent_policy_defaults.md` (no credential or attribution semantics ride on it), and it matches the `zoneID`/`desiredKeys`/`numbersAsStrings` request-option convention already used by `modifyRecords`. The `database:` parameter deliberately still has **no** default.
 
 `RecordManaging` declares only `queryAllRecords(recordType:)` (`Sources/MistKit/RecordManagement/RecordManaging.swift`) and stays zone-unaware — callers needing a specific zone should call `CloudKitService` directly.
 
@@ -306,7 +306,7 @@ absent key stays distinguishable from an explicit `false`. Note the zone-level
 is `metaSyncToken` on the wire).
 
 `isEager` is **deliberately not modeled**: it appears in no primary Apple source
-(neither the archived Web Services reference nor `.claude/docs/cloudkitjs.md`).
+(neither the archived Web Services reference nor `.agents/docs/cloudkitjs.md`).
 Likewise `zones/modify` takes **no** `atomic` request flag and `ZoneOperation` has
 **no** create options — Apple documents the request body as `operations` only, and each
 operation's `zone` as having "a single `zoneID` key". Do not add these speculatively;
@@ -314,7 +314,7 @@ confirm against a live response first.
 
 ### CloudKit Management API (issue #135 Phase 1)
 
-Schema export is **not** a CloudKit Web Services endpoint. It is the Management API behind `cktool` / CKTool JS. It has its **own spec, `management-openapi.yaml`**, generated into its own target, `Sources/MistKitManagementOpenAPI/` (never hand-edit), rather than being added to `openapi.yaml`, because it lives on a different host with different auth and error shapes. `CloudKitManagementService` (`Sources/MistKit/Management/`) is the curated wrapper over the generated `Client`, the same way `CloudKitService` wraps `MistKitOpenAPI`: generated types stay out of the public API. Facts below come from Apple's CKTool JS 1.3.2 npm packages (`@apple/cktool.api.database` `exportSchemaOp`, `@apple/cktool.core` `Configuration`, `@apple/cktool.api.base` security schemes); see `.claude/docs/research/135-management-api-request-format.md`.
+Schema export is **not** a CloudKit Web Services endpoint. It is the Management API behind `cktool` / CKTool JS. It has its **own spec, `management-openapi.yaml`**, generated into its own target, `Sources/MistKitManagementOpenAPI/` (never hand-edit), rather than being added to `openapi.yaml`, because it lives on a different host with different auth and error shapes. `CloudKitManagementService` (`Sources/MistKit/Management/`) is the curated wrapper over the generated `Client`, the same way `CloudKitService` wraps `MistKitOpenAPI`: generated types stay out of the public API. Facts below come from Apple's CKTool JS 1.3.2 npm packages (`@apple/cktool.api.database` `exportSchemaOp`, `@apple/cktool.core` `Configuration`, `@apple/cktool.api.base` security schemes); see `.agents/docs/research/135-management-api-request-format.md`.
 
 - Base URL `https://api.icloud.apple.com` (CKTool JS default `serverUrl`), **not** `api.apple-cloudkit.com`.
 - Export: `GET /v1/database/teams/{teamId}/containers/{containerId}/environments/{DEVELOPMENT|PRODUCTION}/schema/export` → `200 text/plain` CloudKit Schema Language (same text as `cktool export-schema`). Path segments are percent-encoded (`encodeURIComponent` in CKTool JS). Environment is upper case.
@@ -398,7 +398,7 @@ Asset uploads use `URLSession.shared` directly rather than the injected `ClientT
 
 **Asset download — `fileChecksum` is NOT verifiable client-side (issues #466, #473):** `Asset.download(using:)` (`#if !os(WASI)`, macOS 12 / iOS 15+) GETs `downloadURL` via `URLSession` (default `.shared`, same CDN-vs-API pool split as uploads) and returns the bytes unverified: missing/invalid URL → `CloudKitError.missingAssetDownloadURL`, non-2xx → `httpError`. Check `Asset.size` if you need a guard against a truncated download.
 
-#466 originally asked for the bytes to be verified against `fileChecksum`, and #473 implemented that as SHA-256-of-plaintext compared as base64 then hex. **That is not what `fileChecksum` is, and the goal is not achievable.** Verified against a live container (`iCloud.com.brightdigit.MistDemo`/`development`): the value decodes to 21 bytes — a `0x01` version prefix plus a 20-byte digest — so it can never equal a 32-byte SHA-256, and `Asset.download` therefore threw on *every* genuine CloudKit asset (the MistDemo Integration job caught this; unit tests did not, because they built fixtures with the same formula they asserted against). It is minted server-side — MistKit reads it verbatim out of the CDN upload receipt (`CloudKitService+AssetUpload.swift`), the receipt embeds a fragment of it, and Apple's archived reference labels the field only `[SIGNATURE]` with no algorithm. It is deterministic and content-addressed (identical bytes → identical checksum; it doubles as the content address in `downloadURL` and is what `rereferenceAssets` echoes back), so treat it as an identity/caching token. ~1,500 candidate constructions over three byte-exact samples produced zero matches — full write-up in `.claude/docs/research/asset-filechecksum.md`. `Asset.matches(data:)`, `CloudKitError.assetChecksumMismatch`, `missingAssetChecksum` and `AssetChecksumTests` were **removed** rather than deprecated; do not reintroduce plaintext-digest verification. `referenceChecksum`/`wrappingKey` never appear in live responses (encrypted assets are unexercised) and are equally unusable for this. Tests: `AssetDownloadTests`.
+#466 originally asked for the bytes to be verified against `fileChecksum`, and #473 implemented that as SHA-256-of-plaintext compared as base64 then hex. **That is not what `fileChecksum` is, and the goal is not achievable.** Verified against a live container (`iCloud.com.brightdigit.MistDemo`/`development`): the value decodes to 21 bytes — a `0x01` version prefix plus a 20-byte digest — so it can never equal a 32-byte SHA-256, and `Asset.download` therefore threw on *every* genuine CloudKit asset (the MistDemo Integration job caught this; unit tests did not, because they built fixtures with the same formula they asserted against). It is minted server-side — MistKit reads it verbatim out of the CDN upload receipt (`CloudKitService+AssetUpload.swift`), the receipt embeds a fragment of it, and Apple's archived reference labels the field only `[SIGNATURE]` with no algorithm. It is deterministic and content-addressed (identical bytes → identical checksum; it doubles as the content address in `downloadURL` and is what `rereferenceAssets` echoes back), so treat it as an identity/caching token. ~1,500 candidate constructions over three byte-exact samples produced zero matches — full write-up in `.agents/docs/research/asset-filechecksum.md`. `Asset.matches(data:)`, `CloudKitError.assetChecksumMismatch`, `missingAssetChecksum` and `AssetChecksumTests` were **removed** rather than deprecated; do not reintroduce plaintext-digest verification. `referenceChecksum`/`wrappingKey` never appear in live responses (encrypted assets are unexercised) and are equally unusable for this. Tests: `AssetDownloadTests`.
 
 **Future Consideration:**
 A `ClientTransport` extension could provide a generic upload method, but would need to:
@@ -520,8 +520,8 @@ see the `/device/` note below.
 
 ## Reference Documentation
 
-Offline copies of external documentation live in `.claude/docs/`. **See
-[`.claude/docs/README.md`](.claude/docs/README.md) — it is the single router for
+Offline copies of external documentation and planning docs live in `.agents/docs/` (`.claude` symlinks to `.agents`, matching `CLAUDE.md -> AGENTS.md`). **See
+[`.agents/docs/README.md`](.agents/docs/README.md) — it is the single router for
 that directory**, listing every doc with its size and when to consult it.
 
 Highlights: `webservices.md` is the authoritative CloudKit REST reference;
@@ -534,8 +534,8 @@ the router instead.
 
 ### MistDemo Documentation
 
-- **Swift Configuration Reference** (`.claude/docs/mistdemo/swift-configuration-reference.md`) - Guide for using Swift Configuration in MistDemo
-- **Official Swift Configuration Docs** (`.claude/docs/swift-configuration.md`) - Full API reference
+- **Swift Configuration Reference** (`.agents/docs/mistdemo/swift-configuration-reference.md`) - Guide for using Swift Configuration in MistDemo
+- **Official Swift Configuration Docs** (`.agents/docs/swift-configuration.md`) - Full API reference
 
 ### CloudKit Schema Language
 
@@ -591,7 +591,7 @@ The convention is not lint-enforced (SwiftLint has no rule for import visibility
 
 ## Release Process
 
-Full runbook: `.claude/skills/release/SKILL.md` (invoke as `/release`). Mechanical
+Full runbook: `.agents/skills/release/SKILL.md` (invoke as `/release`). Mechanical
 checks live in `Scripts/release.sh`; `make release-preflight` / `release-check` wrap
 the common ones.
 
@@ -634,12 +634,12 @@ Versioned, in-repo agent memory is the source of truth for how to work in this r
 
 | Store | Path | Purpose |
 |-------|------|---------|
-| Corrections log | `.claude/agent-notes.md` | Append-only standing always/never directives and human corrections (one line per entry; newest at bottom; supersede by editing/removing the stale line) |
-| Project memory | `.claude/memory/` (+ `MEMORY.md` index) | One markdown file per project-scoped fact (decisions, constraints, gotchas, context not in code/git history); keep the index in sync; update/delete wrong entries |
+| Corrections log | `.agents/agent-notes.md` | Append-only standing always/never directives and human corrections (one line per entry; newest at bottom; supersede by editing/removing the stale line) |
+| Project memory | `.agents/memory/` (+ `MEMORY.md` index) | One markdown file per project-scoped fact (decisions, constraints, gotchas, context not in code/git history); keep the index in sync; update/delete wrong entries |
 
-**Proactive maintenance:** when the human corrects you or gives an always/never instruction, append to `.claude/agent-notes.md` without being asked. When you learn a durable project fact, write a memory file under `.claude/memory/` and add a one-line index entry in `MEMORY.md`.
+**Proactive maintenance:** when the human corrects you or gives an always/never instruction, append to `.agents/agent-notes.md` without being asked. When you learn a durable project fact, write a memory file under `.agents/memory/` and add a one-line index entry in `MEMORY.md`.
 
-**No native/global project memory:** `.claude/memory/` replaces Claude Code's `~/.claude/projects/<project>/memory/`, Cursor memories, and similar stores for this project. Do not save project-scoped memories there. The only allowed native-store entry is a pointer that memories live in-repo at `.claude/memory/`.
+**No native/global project memory:** `.agents/memory/` replaces Claude Code's `~/.claude/projects/<project>/memory/`, Cursor memories, and similar stores for this project. Do not save project-scoped memories there. The only allowed native-store entry is a pointer that memories live in-repo at `.agents/memory/`. (`.claude` is a symlink to `.agents` so tools expecting `.claude/` continue to work transparently.)
 
 ### Wire format, retry hints, schema text (Mistico #119)
 

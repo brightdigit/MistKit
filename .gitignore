@@ -172,6 +172,7 @@ dev-debug.log
 
 .mint/
 /Keys/
+.agents/settings.local.json
 .claude/settings.local.json
 
 # Prevent accidental commits of private keys/certificates (server-to-server auth)
@@ -191,10 +192,12 @@ dev-debug.log
 # Task files
 # tasks.json
 # tasks/ 
+.agents/scheduled_tasks.lock
 .claude/scheduled_tasks.lock
 build
 
 # Git worktrees created for parallel agent runs
+.agents/worktrees/
 .claude/worktrees/
 
 # Standalone openapi generator tools package build products

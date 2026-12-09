@@ -28,7 +28,7 @@ Docs for packages MistKit actually depends on (see `Package.swift`).
 
 Archived Apple docs are not always complete. Verify endpoint details against
 Apple's live/archived reference when something looks wrong — see
-`.claude/memory/reference_cloudkit_archived_endpoints.md`.
+`.agents/memory/reference_cloudkit_archived_endpoints.md`.
 
 ## Schema
 
@@ -51,6 +51,12 @@ Apple's live/archived reference when something looks wrong — see
 |-----|------|--------------|
 | [testing-enablinganddisabling.md](testing-enablinganddisabling.md) | 123 KB | Swift Testing — `@Test`/`@Suite`, traits, parameterization, async, XCTest migration |
 | [test-organization-guide.md](test-organization-guide.md) | 41 KB | How this repo organizes test files and parent types |
+
+## Cross-Platform Roadmap
+
+`cross-platform/` holds the Android & Windows expansion plan (Phases 1–4),
+dependency graph, review checklist, and GitHub-issue-ready specs (`MK-101`–`MK-403`) —
+start at [cross-platform/README.md](cross-platform/README.md).
 
 ## MistDemo
 

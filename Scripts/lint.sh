@@ -163,7 +163,7 @@ emit_lint_report() {
 		"$periphery_skipped" "$periphery_skip_reason" \
 		"$swift_build_skipped" "$swift_build_skip_reason"
 
-	python3 "$PACKAGE_DIR/.claude/skills/fix-lint/scripts/compile-lint-report.py" "$MANIFEST_PATH"
+	python3 "$PACKAGE_DIR/.agents/skills/fix-lint/scripts/compile-lint-report.py" "$MANIFEST_PATH"
 }
 
 if [ "$LINT_MODE" = "INSTALL" ]; then
