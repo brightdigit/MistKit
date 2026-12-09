@@ -1,0 +1,1727 @@
+1
+00:00:00,000 --> 00:00:22,240
+One, two, three. One, two, three. One, two, three. One, two, three. One, two, three. One, two, three. One, two, three. One, two, three.
+
+2
+00:00:22,240 --> 00:00:31,640
+How about now? There we go. Is that better? Yeah, that's a lot better. Okay.
+
+3
+00:00:52,240 --> 00:01:20,340
+Okay, good. Oh, just throw it anywhere. Hi, welcome to the afternoon. So, our next speaker is someone I'm sure I wasn't going to like.
+
+4
+00:01:22,240 --> 00:01:29,080
+I don't know. I just took this thing about him. And then we met in Parkinson and Ted Mielsen.
+
+5
+00:01:29,740 --> 00:01:34,080
+And he's really become one of my favorite people I hang out with. And he's went out many places.
+
+6
+00:01:34,740 --> 00:01:41,420
+And he always tend to get interesting topics and various topics. So, please welcome just north of me.
+
+7
+00:01:41,420 --> 00:01:45,240
+Maybe that's why. From the state of Michigan. Please welcome Leo.
+
+8
+00:01:45,240 --> 00:01:57,000
+Thank you, everybody. I'm really excited to be here. So, does anybody see my shirt?
+
+9
+00:01:57,000 --> 00:02:07,520
+I'm kind of a Nintendo fan. And so, not only is there a big Apple event today, but a big Nintendo event.
+
+10
+00:02:08,120 --> 00:02:12,180
+In fact, I got a leak of what to expect.
+
+11
+00:02:12,180 --> 00:02:20,700
+You can even see right there. Super Mario Titans on the iPhone fold.
+
+12
+00:02:21,600 --> 00:02:25,760
+So, because the Nintendo Direct is going on right now. So, I'm going to miss out.
+
+13
+00:02:26,320 --> 00:02:30,960
+But, yeah, if anybody's interested. Yeah, totally. There you go.
+
+14
+00:02:31,020 --> 00:02:35,360
+There's everything you need to know about Nintendo and Apple's announcements today. Perfect.
+
+15
+00:02:35,360 --> 00:02:43,300
+So, today we're going to talk about CloudKit as your backend from iOS to server-side Swift.
+
+16
+00:02:44,400 --> 00:02:48,300
+Before we begin, let's talk about what actually is CloudKit.
+
+17
+00:02:50,120 --> 00:02:53,960
+Let's, I don't know if you believe in time travel, but we're going to do that.
+
+18
+00:02:53,960 --> 00:03:06,060
+We're going to take a trip back in time to a time of ice bucket challenges and the Luigi Mario Kart stare.
+
+19
+00:03:06,900 --> 00:03:12,440
+Of course, talking about 2014. Yeah, a long time ago.
+
+20
+00:03:13,000 --> 00:03:15,800
+Is Mana here? No?
+
+21
+00:03:16,200 --> 00:03:20,200
+Okay. Well, I don't know what the Core Location API changes were that year,
+
+22
+00:03:20,200 --> 00:03:27,080
+but there were a lot of big announcements. Swift was announced.
+
+23
+00:03:27,620 --> 00:03:33,040
+That's pretty huge. How many of you remember game demos?
+
+24
+00:03:33,420 --> 00:03:38,480
+Remember when that was a big thing? Okay. Well, yeah, not great.
+
+25
+00:03:38,600 --> 00:03:41,600
+But, anyway, you know, some of them are pretty cool.
+
+26
+00:03:41,600 --> 00:03:46,580
+But that was the year that CloudKit was announced.
+
+27
+00:03:47,440 --> 00:03:50,360
+And the idea was, why do we have to build a backend?
+
+28
+00:03:51,300 --> 00:03:54,580
+Make developers, mobile developers have to build a backend.
+
+29
+00:03:54,700 --> 00:03:55,720
+It's a really great idea.
+
+30
+00:03:56,500 --> 00:04:00,020
+And it has a lot of great features that we're going to talk about really quick.
+
+31
+00:04:01,820 --> 00:04:05,020
+So, first, let's talk about how to set up CloudKit.
+
+32
+00:04:05,020 --> 00:04:06,200
+Pretty easy.
+
+33
+00:04:06,980 --> 00:04:15,840
+You can just go right into Xcode and you can check the CloudKit box right there and put in a container name.
+
+34
+00:04:16,180 --> 00:04:17,800
+You can do multiple containers, of course.
+
+35
+00:04:18,480 --> 00:04:21,960
+And it will automatically set that up on the CloudKit backend.
+
+36
+00:04:21,960 --> 00:04:29,340
+Additionally, there is the CloudKit console.
+
+37
+00:04:29,980 --> 00:04:39,900
+The CloudKit console allows you to set up basically your database structure, indexes, all sorts of things there.
+
+38
+00:04:41,000 --> 00:04:46,580
+And the, if you, I guess for database folks, you may call it a tuple, a row,
+
+39
+00:04:46,580 --> 00:04:50,820
+but CloudKit uses the term record specifically.
+
+40
+00:04:51,820 --> 00:04:54,860
+And you can go in there, set up various types.
+
+41
+00:04:56,180 --> 00:05:00,100
+So, these are the nine types available.
+
+42
+00:05:00,820 --> 00:05:05,400
+If you're an Objective-C developer, you would say NSNumber instead of int or double.
+
+43
+00:05:05,540 --> 00:05:07,000
+But in Swift, it's int and double.
+
+44
+00:05:07,660 --> 00:05:13,860
+And then there is the CLLocation, a reference, an asset, which is basically binary data,
+
+45
+00:05:13,860 --> 00:05:18,580
+and a list, which can be an array of any set of objects.
+
+46
+00:05:20,020 --> 00:05:27,440
+Bytes is, like, an actual, like, bytes, whereas asset is more used for, like, file uploading.
+
+47
+00:05:29,420 --> 00:05:33,940
+In fact, I don't know if you know this, but there's actually a schema for this, similar to SQL,
+
+48
+00:05:34,540 --> 00:05:39,600
+for setting up your database schema. It's really cool.
+
+49
+00:05:39,720 --> 00:05:43,380
+I definitely recommend checking that out because you can do a lot of scripting with that
+
+50
+00:05:43,380 --> 00:05:47,700
+and stuff with the management token. It's really great.
+
+51
+00:05:50,400 --> 00:05:54,160
+And so, here's an example of, on the CloudKit console,
+
+52
+00:05:54,280 --> 00:05:58,460
+what it would look like to see a list of different records on there.
+
+53
+00:06:00,140 --> 00:06:03,780
+So, we talked about records. Next, let's talk about databases.
+
+54
+00:06:03,780 --> 00:06:08,220
+Databases are part of the hierarchy of CloudKit.
+
+55
+00:06:08,980 --> 00:06:13,560
+So, there is databases, but at the very top, you have containers.
+
+56
+00:06:14,140 --> 00:06:17,860
+Containers have environments. There are two environments, production and development,
+
+57
+00:06:18,420 --> 00:06:22,080
+which makes it really easy for you to develop it and then deploy to production.
+
+58
+00:06:23,120 --> 00:06:25,460
+There's databases, which we're going to get into,
+
+59
+00:06:25,620 --> 00:06:28,820
+and then databases have zones, and zones have records.
+
+60
+00:06:30,260 --> 00:06:35,800
+There are two kinds of databases. There's the private database.
+
+61
+00:06:36,520 --> 00:06:40,560
+And the way that works is each user has their own database, essentially.
+
+62
+00:06:41,780 --> 00:06:46,400
+So, as soon as you log in, that private database is yours, and it's only your records.
+
+63
+00:06:50,040 --> 00:06:52,120
+Additionally, there's the public database,
+
+64
+00:06:52,480 --> 00:06:57,460
+which is global and shared for everybody in the container.
+
+65
+00:06:57,460 --> 00:07:01,960
+And so, let's see what, like, kind of CloudKit works.
+
+66
+00:07:02,780 --> 00:07:07,100
+Here's a sample SwiftUI app where you can go in and do queries.
+
+67
+00:07:08,680 --> 00:07:11,860
+Here's, you can kind of see some of the metadata attached,
+
+68
+00:07:12,020 --> 00:07:16,400
+as well as some of the fields that are built in.
+
+69
+00:07:16,400 --> 00:07:19,300
+So, what are we going to talk about today?
+
+70
+00:07:20,820 --> 00:07:24,660
+Well, today we're going to talk about CloudKit web services.
+
+71
+00:07:25,540 --> 00:07:26,400
+What is it?
+
+72
+00:07:27,800 --> 00:07:30,340
+Why would you ever do server-side CloudKit?
+
+73
+00:07:30,340 --> 00:07:37,280
+How you do server-side CloudKit?
+
+74
+00:07:40,200 --> 00:07:43,760
+How you can code against CloudKit web services.
+
+75
+00:07:45,200 --> 00:07:49,500
+Converting documentation to, not implementation, but a different documentation.
+
+76
+00:07:51,440 --> 00:07:55,800
+And then some of the special challenges I ran into, building this for Swift.
+
+77
+00:07:55,800 --> 00:07:59,060
+And lastly, we'll talk about what's next.
+
+78
+00:07:59,940 --> 00:08:02,980
+So, let's begin by talking about CloudKit web services.
+
+79
+00:08:05,040 --> 00:08:07,720
+This is the web page for CloudKit web services.
+
+80
+00:08:08,340 --> 00:08:13,640
+You can see right here. It shows you how to set up different URLs and queries
+
+81
+00:08:13,640 --> 00:08:17,620
+through the different methods that are available to you on CloudKit.
+
+82
+00:08:18,560 --> 00:08:19,840
+There's CloudKit JS,
+
+83
+00:08:19,840 --> 00:08:25,600
+which is basically a JavaScript frontend for CloudKit web services.
+
+84
+00:08:25,800 --> 00:08:28,000
+If you ever want to do anything on the web with CloudKit.
+
+85
+00:08:28,860 --> 00:08:33,880
+And there's a really great instructions here for how to compose different requests
+
+86
+00:08:33,880 --> 00:08:35,900
+using, for CloudKit.
+
+87
+00:08:38,160 --> 00:08:39,980
+So, the question then becomes,
+
+88
+00:08:40,480 --> 00:08:43,720
+is why on earth you would ever want to do CloudKit on the server?
+
+89
+00:08:44,920 --> 00:08:46,640
+Like, what would be the purpose?
+
+90
+00:08:47,040 --> 00:08:50,660
+Well, I have a couple of use cases I'm going to go over right now.
+
+91
+00:08:50,660 --> 00:08:54,260
+So, one for a private database, and one for a public database.
+
+92
+00:08:54,260 --> 00:08:58,040
+So, let's talk about the private database.
+
+93
+00:08:59,720 --> 00:09:06,280
+Gosh, I would say half a decade ago, I built a live streaming app called Heartwitch.
+
+94
+00:09:06,980 --> 00:09:11,200
+I've not maintained it. It's really old. And probably after listening to Aubrey,
+
+95
+00:09:11,280 --> 00:09:13,580
+I have a lot of ideas about how to do it better.
+
+96
+00:09:14,100 --> 00:09:18,040
+But in any case, the idea is for somebody who's a live streamer
+
+97
+00:09:18,040 --> 00:09:21,680
+to be able to share their health stats. It was my idea of, like,
+
+98
+00:09:21,880 --> 00:09:24,640
+I want to build a watch app and a server-side app.
+
+99
+00:09:24,760 --> 00:09:27,320
+So, this was a great opportunity for me to learn
+
+100
+00:09:27,320 --> 00:09:30,660
+two quirky technologies that people don't usually think about.
+
+101
+00:09:31,120 --> 00:09:37,020
+The idea being is your watch would post the heart rate to a Vapor server.
+
+102
+00:09:38,160 --> 00:09:41,480
+And then, your web browser would open up a web socket.
+
+103
+00:09:41,480 --> 00:09:48,000
+And it would be able to listen to heart rates as they come from the web server
+
+104
+00:09:48,000 --> 00:09:52,000
+through the web socket. And then, say, something like OBS
+
+105
+00:09:52,000 --> 00:09:55,980
+or whatever streaming software you're using, you can either point to a URL
+
+106
+00:09:55,980 --> 00:09:58,620
+or you can share the web browser and put in a little corner
+
+107
+00:09:58,620 --> 00:10:03,180
+while you're playing your horror game or speed running or who knows what.
+
+108
+00:10:03,180 --> 00:10:09,440
+So, the issue I ran into, so keep in mind, this is a long time ago.
+
+109
+00:10:10,180 --> 00:10:16,180
+Well, not that long ago, but long ago enough that I did not have access to sign in with Apple
+
+110
+00:10:16,180 --> 00:10:19,600
+because that would make this a lot easier because there's no way I'm going to make people
+
+111
+00:10:19,600 --> 00:10:22,820
+type in their username and password on the Apple Watch.
+
+112
+00:10:23,620 --> 00:10:29,800
+But what they do have is for 99% of people, they're automatically signed into CloudKit.
+
+113
+00:10:30,460 --> 00:10:34,040
+Well, that's great. So, the website has a username and password.
+
+114
+00:10:35,380 --> 00:10:39,360
+Watch has CloudKit. You go in, you're already logged in on the Watch.
+
+115
+00:10:39,400 --> 00:10:43,680
+You don't have to do anything. It automatically adds your Apple Watch to your private database.
+
+116
+00:10:44,220 --> 00:10:46,220
+Kind of like some sort of key in metadata, right?
+
+117
+00:10:46,880 --> 00:10:53,180
+So, you log in to the website and then the website has a nice little sign in with Apple button
+
+118
+00:10:53,180 --> 00:10:58,060
+which then uses CloudKit JS to get your web auth token.
+
+119
+00:10:58,400 --> 00:11:03,820
+I take that web auth token, I save it in the database and now I have the ability
+
+120
+00:11:03,820 --> 00:11:07,620
+to pull the Apple Watch from CloudKit on my Vapor server.
+
+121
+00:11:08,300 --> 00:11:10,480
+So, that's my private database example.
+
+122
+00:11:11,760 --> 00:11:15,560
+Let's talk about public database. So, I don't know if you've seen
+
+123
+00:11:15,560 --> 00:11:20,800
+my stickers out there for Bushel. It's a virtual machine app for developers
+
+124
+00:11:20,800 --> 00:11:26,100
+and one of the things is I want to,
+
+125
+00:11:26,800 --> 00:11:29,620
+it's really, the way I have it set up now is not great.
+
+126
+00:11:30,360 --> 00:11:35,780
+The ability to pull restore images and your restore images is what's used to install the OS
+
+127
+00:11:35,780 --> 00:11:41,840
+basically on the VM and I want an ability to download those restore images
+
+128
+00:11:41,840 --> 00:11:47,720
+but there's no list as of right now of all the signed restore images that are available
+
+129
+00:11:47,720 --> 00:11:49,260
+from Apple.
+
+130
+00:11:49,260 --> 00:11:55,400
+So, what did I do?
+
+131
+00:11:59,320 --> 00:12:05,500
+Well, using, again, server-side CloudKit, I used GitHub to go ahead
+
+132
+00:12:05,500 --> 00:12:10,480
+and run basically a scheduled job. I scour the web for all the restore images,
+
+133
+00:12:10,760 --> 00:12:14,480
+figure out what their versions are, what versions of Xcode or Swift they support
+
+134
+00:12:14,480 --> 00:12:21,440
+and then I store that data in CloudKit in a public database
+
+135
+00:12:21,440 --> 00:12:27,500
+and now what we'll see later when I demo, you'll see how Bushel pulls the list
+
+136
+00:12:27,500 --> 00:12:30,220
+of restore images available to me.
+
+137
+00:12:31,620 --> 00:12:36,360
+So, today we're going to be talking about my open source library called MistKit
+
+138
+00:12:36,360 --> 00:12:40,080
+and what MistKit is, is it's basically the CloudKit framework
+
+139
+00:12:40,080 --> 00:12:45,780
+for Linux, Windows, Android. Because they don't have the ability
+
+140
+00:12:45,780 --> 00:12:51,620
+to use the CloudKit framework, obviously, and it all takes advantage of CloudKit web services.
+
+141
+00:12:56,860 --> 00:12:58,600
+Here's a live demo. Oops.
+
+142
+00:13:01,540 --> 00:13:03,400
+Let's go back one and then forward.
+
+143
+00:13:06,560 --> 00:13:13,000
+Not a live demo. Sorry. Recorded video of kind of like a test bed that I use
+
+144
+00:13:13,000 --> 00:13:19,020
+for building MistKit. You can see here it uses, you can switch between the MistKit server
+
+145
+00:13:19,020 --> 00:13:23,720
+or you can use CloudKit JS. That way I can test both and to see if they make sure
+
+146
+00:13:23,720 --> 00:13:28,640
+they are consistent with the way they work. Here's an example of me adding a record
+
+147
+00:13:28,640 --> 00:13:35,180
+and uploading an image. And I could go up here to CloudKit JS, switch to that.
+
+148
+00:13:35,960 --> 00:13:39,940
+I could do the public database instead and then I just make sure I could do basically
+
+149
+00:13:39,940 --> 00:13:44,040
+the same thing in CloudKit JS. And it works consistently.
+
+150
+00:13:44,240 --> 00:13:46,340
+One through the server and one through the web browser.
+
+151
+00:13:49,680 --> 00:13:54,900
+So, like I said, there's a website, CloudKit web services.
+
+152
+00:13:54,900 --> 00:14:01,100
+But it's interesting because if you look at the document history,
+
+153
+00:14:01,860 --> 00:14:06,740
+it's a little bit intimidating because it's been 10 years.
+
+154
+00:14:06,840 --> 00:14:09,980
+Yeah, 10 years. Over 10 years. So that's a little bit daunting.
+
+155
+00:14:10,340 --> 00:14:16,420
+And then you have just a lot of documentation for really complicated stuff
+
+156
+00:14:16,420 --> 00:14:21,560
+that's hard for a simple person like me. So I can get a little bit frustrated
+
+157
+00:14:21,560 --> 00:14:27,640
+because I feel like
+
+158
+00:14:27,640 --> 00:14:30,500
+I can't write all my code. That's a pain.
+
+159
+00:14:31,840 --> 00:14:34,020
+I have to verify the documentation.
+
+160
+00:14:35,380 --> 00:14:42,200
+I have to relearn CloudKit architecture. I have to implement encryption for stuff like server
+
+161
+00:14:42,200 --> 00:14:45,980
+to server authentication, which I really am not an expert on encryption.
+
+162
+00:14:45,980 --> 00:14:51,700
+And I need to make sure that I support both server-side,
+
+163
+00:14:51,920 --> 00:14:56,720
+so if you want to use Vapor or Hummingbird to do this, or client-side for, like, a CLI.
+
+164
+00:14:57,840 --> 00:15:01,560
+So there are a few ways I went about doing this.
+
+165
+00:15:03,040 --> 00:15:06,280
+And there were some advances in Swift that really helped that.
+
+166
+00:15:07,120 --> 00:15:13,000
+The first of these is the reveal of the Swift OpenAPI Generator,
+
+167
+00:15:13,360 --> 00:15:19,280
+which is amazing. It takes an OpenAPI document and generates Swift code.
+
+168
+00:15:19,960 --> 00:15:25,180
+So that way, you have both the ability to call this on a server using SwiftNIO,
+
+169
+00:15:25,360 --> 00:15:28,300
+or you can call this on a client using URLSession.
+
+170
+00:15:30,180 --> 00:15:35,940
+So before I get into the OpenAPI Generator, we should probably explain what OpenAPI is.
+
+171
+00:15:36,160 --> 00:15:37,860
+I don't know how many have used OpenAPI.
+
+172
+00:15:39,120 --> 00:15:44,160
+Okay, so about half. Just briefly, there's metadata at the top.
+
+173
+00:15:44,160 --> 00:15:50,780
+We have any URLs for the server-based URLs, so if you have, like, staging, production,
+
+174
+00:15:51,320 --> 00:15:56,880
+development, etc. You have your paths. Basically, oh, this is your get call,
+
+175
+00:15:56,980 --> 00:16:03,980
+this is your post call. This is the schema for what you give it in JSON, XML, whatever.
+
+176
+00:16:03,980 --> 00:16:10,400
+And then you have any schemas that you want to describe in more detail.
+
+177
+00:16:14,880 --> 00:16:19,360
+So, you know, OpenAPI Generator, by the way, it's useful if you're an iOS developer
+
+178
+00:16:19,360 --> 00:16:25,360
+or work on an Apple device because you have, you just put in
+
+179
+00:16:25,360 --> 00:16:30,880
+the OpenAPI document and Swift generator will automatically give you the client code.
+
+180
+00:16:31,820 --> 00:16:33,480
+It's got really great documentation.
+
+181
+00:16:34,980 --> 00:16:38,880
+It shows you how to generate a client.
+
+182
+00:16:38,880 --> 00:16:45,780
+And it's got a great packaging ecosystem. So if you want to do,
+
+183
+00:16:45,900 --> 00:16:47,640
+like I said, Hummingbird, Vapor,
+
+184
+00:16:49,560 --> 00:16:53,780
+URLSession, it's all right here, AWS, it's all right here.
+
+185
+00:16:55,140 --> 00:16:58,280
+And there's also a great tutorial for you to check out.
+
+186
+00:16:58,340 --> 00:17:01,900
+So I highly recommend if you haven't worked with it, definitely take a look
+
+187
+00:17:01,900 --> 00:17:02,920
+at this documentation.
+
+188
+00:17:04,400 --> 00:17:08,600
+So, great. We got all this documentation.
+
+189
+00:17:11,260 --> 00:17:17,640
+We want an OpenAPI file. How the heck am I going to convert
+
+190
+00:17:17,640 --> 00:17:21,580
+all this documentation to an OpenAPI file?
+
+191
+00:17:22,960 --> 00:17:27,940
+Gosh. I wonder, what could I use to do that?
+
+192
+00:17:28,660 --> 00:17:34,300
+So not only do we have the Swift OpenAPI Generator, but we have, I don't know if you've heard
+
+193
+00:17:34,300 --> 00:17:39,320
+of AI, it's become a big deal. And that's like actually a really good use case
+
+194
+00:17:39,320 --> 00:17:42,720
+for taking something and converting it to a different format.
+
+195
+00:17:45,580 --> 00:17:51,560
+So, a little Claude, a little Cursor, and it didn't, you know,
+
+196
+00:17:51,620 --> 00:17:56,440
+it doesn't work right away. There's misunderstandings, obviously, but slowly over time,
+
+197
+00:17:56,540 --> 00:18:00,280
+I was able to build an OpenAPI document for CloudKit web services.
+
+198
+00:18:01,000 --> 00:18:04,560
+And what's nice about that, is yes, I'm building a Swift library, but if somebody wanted
+
+199
+00:18:04,560 --> 00:18:10,880
+to come along and do Java or Python or PHP or Go or Dart
+
+200
+00:18:10,880 --> 00:18:15,180
+or Smalltalk, there's an OpenAPI document right here that I can pull and use,
+
+201
+00:18:15,620 --> 00:18:20,860
+which is really nice. And it's got all the calls, all the different schemas,
+
+202
+00:18:21,380 --> 00:18:24,860
+everything is documented here for somebody to use.
+
+203
+00:18:25,920 --> 00:18:31,840
+And now, I have the ability to then, me, I have the ability to go ahead
+
+204
+00:18:31,840 --> 00:18:37,960
+and I take the documentation, I do what I need to do with my AI tool,
+
+205
+00:18:38,960 --> 00:18:44,560
+it gives me an OpenAPI document, and I get generated code.
+
+206
+00:18:45,020 --> 00:18:49,940
+Now, that's great, but if you've ever seen, and I've talked to Honza,
+
+207
+00:18:50,040 --> 00:18:54,600
+one of the lead developers on this, if you've seen the generated code, it works great,
+
+208
+00:18:54,960 --> 00:18:57,520
+but it's not exactly great if you're building a Swift library.
+
+209
+00:18:57,520 --> 00:19:04,240
+So, I needed some form of abstraction that's more Swift friendly for users who want to use
+
+210
+00:19:04,240 --> 00:19:10,420
+my library. So then, this was another opportunity to obviously
+
+211
+00:19:10,420 --> 00:19:16,120
+take advantage of AI, and of course, I had all the usual issues
+
+212
+00:19:16,120 --> 00:19:21,620
+when I started this a couple years ago, context windows, hallucinations, grabby AI,
+
+213
+00:19:22,440 --> 00:19:29,160
+but, like you saw with that website that I built, the little test bed, I made sure not only,
+
+214
+00:19:29,720 --> 00:19:36,460
+obviously, UI, or unit testing is pretty automatic right now, but, like, I made sure
+
+215
+00:19:36,460 --> 00:19:41,080
+that when it said it did something that I actually did the thing by testing it
+
+216
+00:19:41,080 --> 00:19:48,000
+with integration tests. So, there's a CLI command that it runs, and I give it
+
+217
+00:19:48,000 --> 00:19:52,340
+a web auth token, and it tests both private and public databases and makes sure
+
+218
+00:19:52,340 --> 00:19:53,240
+that everything works.
+
+219
+00:19:55,000 --> 00:20:01,760
+And then also, I did user testing with the Mist, MistDemo web front end
+
+220
+00:20:01,760 --> 00:20:02,200
+right here.
+
+221
+00:20:03,740 --> 00:20:08,200
+So, just obviously a little lesson, if you're doing anything with AI, actually test it out
+
+222
+00:20:08,200 --> 00:20:08,520
+yourself.
+
+223
+00:20:10,200 --> 00:20:13,860
+So, let's talk about some of the challenges that I faced.
+
+224
+00:20:14,260 --> 00:20:15,600
+We're going to talk about authentication,
+
+225
+00:20:16,980 --> 00:20:19,220
+polymorphism, and error handling.
+
+226
+00:20:19,220 --> 00:20:25,540
+CloudKit has three forms of authentication.
+
+227
+00:20:26,160 --> 00:20:30,220
+Now, obviously, if you're on your iPhone, you don't really have to do much,
+
+228
+00:20:30,340 --> 00:20:34,620
+because when you set up your iPhone, you pretty much are going to set it up with an Apple ID.
+
+229
+00:20:35,760 --> 00:20:36,860
+But, regardless,
+
+230
+00:20:38,440 --> 00:20:43,060
+with, outside of the Apple ecosystem, you have to either put a button on your website,
+
+231
+00:20:43,560 --> 00:20:46,980
+or you have to do what we'll be talking about here.
+
+232
+00:20:46,980 --> 00:20:52,680
+So, let's talk about setting up an API token.
+
+233
+00:20:52,780 --> 00:20:58,420
+So, you go to the container, you go to the security page here, tokens and keys,
+
+234
+00:20:58,840 --> 00:21:02,260
+and you have two choices, an API token and server to server.
+
+235
+00:21:03,360 --> 00:21:05,340
+So, let's first talk about an API token.
+
+236
+00:21:09,160 --> 00:21:11,540
+Just click on the plus sign, give it a name.
+
+237
+00:21:16,240 --> 00:21:21,460
+And, and it will give you, put in any notes, pick sign-in callback, which we'll talk about
+
+238
+00:21:21,460 --> 00:21:27,560
+in a little bit. And, you get, you get API key right there.
+
+239
+00:21:28,900 --> 00:21:34,740
+When you make any of the CloudKit web services call, you just put in the, the API token
+
+240
+00:21:34,740 --> 00:21:41,440
+in the query string. If you're using CloudKit JS, you would put that
+
+241
+00:21:41,440 --> 00:21:47,120
+as part of the configuration. The API token really doesn't give you that much,
+
+242
+00:21:47,660 --> 00:21:50,840
+but it does open the door for you to do web authentication.
+
+243
+00:21:52,900 --> 00:21:59,200
+So, what you're going to do is, we have that API token up at the top here.
+
+244
+00:21:59,200 --> 00:22:05,340
+And, based on what you select here for your sign-in callback, you're either going to check
+
+245
+00:22:05,340 --> 00:22:10,700
+whether you want to, to post a message to, to the window, which we'll listen to in JavaScript,
+
+246
+00:22:10,960 --> 00:22:17,460
+or it'll use a URL redirect. And, when you will get that web auth token,
+
+247
+00:22:18,080 --> 00:22:24,420
+you'll attach it, as well, to the URL query. So, like I said,
+
+248
+00:22:25,000 --> 00:22:29,660
+what you'd want to do is have a web page with the sign-in with Apple button that's provided
+
+249
+00:22:29,660 --> 00:22:30,560
+by CloudKit JS.
+
+250
+00:22:32,120 --> 00:22:35,020
+They tap the button, brings up a pop-up window.
+
+251
+00:22:35,600 --> 00:22:42,420
+If you're on an Apple device, you can just use Face ID, or Touch ID, or whatever, to log in.
+
+252
+00:22:43,700 --> 00:22:48,840
+And, if you've selected Post Message, what you're going to want to do is listen for the,
+
+253
+00:22:48,940 --> 00:22:54,520
+add an event listener to listen for message, and then right there, you will get data
+
+254
+00:22:54,520 --> 00:23:00,800
+with the web auth token. If you went the other way and picked a URL callback,
+
+255
+00:23:02,360 --> 00:23:07,680
+you'll just have to, somewhere on your server, or in your client side, you'll have to parse
+
+256
+00:23:07,680 --> 00:23:13,840
+the query item from the URL. Additionally,
+
+257
+00:23:14,180 --> 00:23:19,120
+you can also get the web auth token on your Apple device using the CloudKit framework.
+
+258
+00:23:20,120 --> 00:23:25,320
+There is an operation called CKFetchWebAuthTokenOperation.
+
+259
+00:23:26,320 --> 00:23:33,020
+And what you can then do, you still need the API token, but what you can do is pass that in
+
+260
+00:23:33,020 --> 00:23:39,600
+and then run the operation and then attach a callback to go ahead and do what you want
+
+261
+00:23:39,600 --> 00:23:42,700
+with that web auth token stored in your database, whatever you want to do.
+
+262
+00:23:46,420 --> 00:23:53,020
+Here is a nice, pretty, refactored, Swift 6 async await version.
+
+263
+00:23:53,500 --> 00:23:55,580
+If you want that, you could do that as well.
+
+264
+00:23:57,840 --> 00:24:02,740
+So, we got API token, web auth token, server to server.
+
+265
+00:24:02,740 --> 00:24:05,620
+This is a hard one. I'm not an encryption expert.
+
+266
+00:24:06,500 --> 00:24:07,780
+What am I going to do here?
+
+267
+00:24:09,040 --> 00:24:09,360
+Well,
+
+268
+00:24:10,580 --> 00:24:16,620
+you go here. It's actually really very nice in how it explains how to do this.
+
+269
+00:24:16,620 --> 00:24:23,500
+but you would go ahead and create a private key and then
+
+270
+00:24:23,500 --> 00:24:25,980
+you take that, you get your public key out of it.
+
+271
+00:24:26,760 --> 00:24:32,560
+If you're really good with the terminal, you can do pbcopy and basically you just paste that
+
+272
+00:24:32,560 --> 00:24:35,780
+in your window here and
+
+273
+00:24:35,780 --> 00:24:41,420
+that's it. Then you can just save it.
+
+274
+00:24:42,240 --> 00:24:45,260
+You'll also get a key ID. You'll want to save that as well.
+
+275
+00:24:46,620 --> 00:24:49,300
+You can always pull that up on the CloudKit console.
+
+276
+00:24:52,100 --> 00:24:55,100
+So, we have these three authentication methods.
+
+277
+00:24:55,560 --> 00:25:01,860
+How are we going to plug these in to our OpenAPI setup in Swift?
+
+278
+00:25:04,360 --> 00:25:10,900
+Well, there's a really nice piece to the OpenAPI package
+
+279
+00:25:10,900 --> 00:25:14,400
+where you can plug in what's called OpenAPI middleware.
+
+280
+00:25:14,400 --> 00:25:20,800
+and what that means is that if you're
+
+281
+00:25:20,800 --> 00:25:27,140
+a server, you have the ability to go ahead and as a request comes into your
+
+282
+00:25:27,140 --> 00:25:33,020
+Vapor or Hummingbird server, you can go ahead and modify the request as it comes in.
+
+283
+00:25:33,780 --> 00:25:35,840
+It's kind of helpful if you're doing authentication.
+
+284
+00:25:35,840 --> 00:25:41,520
+That's kind of the classic example. But also on the client side, you have the ability
+
+285
+00:25:41,520 --> 00:25:46,440
+to modify the request before it's sent out. So, in other words, we can have a way
+
+286
+00:25:46,440 --> 00:25:51,380
+to store API tokens, server-to-server settings, things like that in the middleware
+
+287
+00:25:51,380 --> 00:25:55,480
+and have access to that and then modify the request with the authentication.
+
+288
+00:25:55,920 --> 00:25:57,220
+So, let's take a look at that.
+
+289
+00:25:58,720 --> 00:26:03,400
+Here's documentation with client middleware. There's a great example of how to do that
+
+290
+00:26:03,400 --> 00:26:08,800
+with a bearer token. You just add the authorization header right there and you're good to go.
+
+291
+00:26:09,240 --> 00:26:10,840
+So, we're going to kind of do this thing.
+
+292
+00:26:12,180 --> 00:26:12,960
+Excuse me.
+
+293
+00:26:14,580 --> 00:26:19,920
+So, we're going to basically modify the request in the body depending on which
+
+294
+00:26:19,920 --> 00:26:25,020
+authentication method we're using. This is refactored out into a token manager
+
+295
+00:26:25,020 --> 00:26:30,060
+and an authenticator. Here's a nice little diagram of how we're going to do this.
+
+296
+00:26:30,880 --> 00:26:32,820
+Let's start off with the API token.
+
+297
+00:26:34,140 --> 00:26:37,040
+So, the API token, we have some sort of authenticator.
+
+298
+00:26:37,500 --> 00:26:43,400
+It stores the API token and so, all we have to do is append the URL
+
+299
+00:26:43,400 --> 00:26:47,880
+with the query item for the API token. Pretty simple.
+
+300
+00:26:49,020 --> 00:26:55,180
+Again, web authentication, same idea. When the user is logged in, we'll store the
+
+301
+00:26:55,180 --> 00:26:57,820
+web authentication token in our authenticator.
+
+302
+00:26:58,440 --> 00:27:03,280
+One little trick is you have to encode the web auth token so it's URL friendly.
+
+303
+00:27:04,000 --> 00:27:09,680
+So, if you see here, you've got plus, slash, and equals has to be turned into their URL
+
+304
+00:27:09,680 --> 00:27:10,800
+encoded format.
+
+305
+00:27:12,960 --> 00:27:17,840
+So, we encode it and then we attach that to the URL query as well.
+
+306
+00:27:18,720 --> 00:27:23,840
+And then, we have server-to-server. Like I said, this involves some encryption fun.
+
+307
+00:27:26,420 --> 00:27:30,760
+And, what you're going to need is that key ID and then you, whatever private key
+
+308
+00:27:30,760 --> 00:27:31,700
+you had generated.
+
+309
+00:27:33,060 --> 00:27:38,360
+And you need three headers for this. The key ID, the date
+
+310
+00:27:38,360 --> 00:27:42,600
+that it was signed, and then the signature
+
+311
+00:27:42,600 --> 00:27:49,520
+in base64 encoded. So, here's a nice little diagram
+
+312
+00:27:49,520 --> 00:27:50,500
+of how that works.
+
+313
+00:27:51,880 --> 00:27:53,420
+This is our web auth one.
+
+314
+00:27:55,840 --> 00:28:00,160
+So, here's our authenticate method. We're going to create what's called a request signature.
+
+315
+00:28:01,440 --> 00:28:05,940
+That first line there, we want to grab the body ahead of time instead of buffering it
+
+316
+00:28:05,940 --> 00:28:11,360
+because we need to use that for setting up our server-to-server authentication.
+
+317
+00:28:11,860 --> 00:28:13,440
+So, we're going to create a request signature.
+
+318
+00:28:13,440 --> 00:28:18,320
+I have my first initializer, which then
+
+319
+00:28:18,320 --> 00:28:24,420
+does what's called a CloudKit body hash, which is basically
+
+320
+00:28:24,420 --> 00:28:26,920
+SHA-256.
+
+321
+00:28:28,200 --> 00:28:32,260
+It takes that and it hashes it and then it turns it into a base64-encoded string.
+
+322
+00:28:34,260 --> 00:28:40,020
+We need the web service path as part of the signature, and then we have a date in ISO
+
+323
+00:28:40,020 --> 00:28:41,940
+8601 format.
+
+324
+00:28:43,440 --> 00:28:50,200
+So, then we get the signature based on the private key and we take
+
+325
+00:28:50,200 --> 00:28:54,720
+the payload, which is the date string, the body hash, and the web service subpath.
+
+326
+00:28:54,940 --> 00:29:00,720
+So, like, if you're doing adding a record, it will be the part between the domain and the end
+
+327
+00:29:00,720 --> 00:29:03,000
+of the URL before the query items.
+
+328
+00:29:04,700 --> 00:29:09,960
+And then we just take those, we put that in the header in our authenticate method, and now
+
+329
+00:29:09,960 --> 00:29:16,240
+we can do server-to-server. Next, let's talk about field type polymorphism.
+
+330
+00:29:16,940 --> 00:29:21,400
+How many of you have ever had to work with JSON that you didn't know the structure of it
+
+331
+00:29:21,400 --> 00:29:28,080
+when it came in? Yeah. And this was always fun with Swift, I know, what's it called?
+
+332
+00:29:29,340 --> 00:29:34,240
+Come on. Not REST API, the other one that Facebook uses.
+
+333
+00:29:34,480 --> 00:29:40,160
+I forgot the name. What's that? No, not gRPC. What's it called?
+
+334
+00:29:40,160 --> 00:29:45,240
+GraphQL. Yeah, GraphQL. Thank you. I mean, that's a great example.
+
+335
+00:29:45,460 --> 00:29:48,320
+So, again, we went over the different types earlier.
+
+336
+00:29:49,160 --> 00:29:51,240
+Here's what it looks like. You're getting that JSON.
+
+337
+00:29:51,740 --> 00:29:56,080
+So, for instance, a number, you don't know if that's an int or a double because it's not
+
+338
+00:29:56,080 --> 00:29:58,380
+specially typed in JavaScript.
+
+339
+00:30:02,560 --> 00:30:07,660
+So, here's what CloudKit, the CloudKit framework does on your native Apple device.
+
+340
+00:30:07,660 --> 00:30:13,960
+So, I went in and for MistKit, it has its own location structure because I don't want
+
+341
+00:30:13,960 --> 00:30:17,680
+to depend on Core Location, especially since it changes so often.
+
+342
+00:30:18,580 --> 00:30:23,500
+We have reference here and a custom reference type and a custom asset type.
+
+343
+00:30:25,680 --> 00:30:30,920
+And so, I used an enum for that. That seemed like the best option in this case.
+
+344
+00:30:31,700 --> 00:30:34,320
+And then, you can see here the custom reference type.
+
+345
+00:30:34,320 --> 00:30:39,660
+sometimes there's an action attached to it and then the record name so that way we can
+
+346
+00:30:39,660 --> 00:30:40,620
+query for that.
+
+347
+00:30:42,600 --> 00:30:47,960
+And then the asset, so you upload an asset, you'll get back a download URL so you can download
+
+348
+00:30:47,960 --> 00:30:49,840
+the file that you had uploaded.
+
+349
+00:30:52,100 --> 00:30:54,960
+This is what the OpenAPI document looks like.
+
+350
+00:30:56,540 --> 00:31:00,320
+And you can see we use oneOf because it's kind of an enum for different types.
+
+351
+00:31:00,320 --> 00:31:07,000
+list and then there's an optional type attribute attached to it and that
+
+352
+00:31:07,000 --> 00:31:12,900
+will specify what the type of list is if it is a list value.
+
+353
+00:31:14,260 --> 00:31:20,140
+And then, let's talk about error handling. So, it's actually really nice and it's
+
+354
+00:31:20,140 --> 00:31:20,980
+well documented.
+
+355
+00:31:22,640 --> 00:31:26,960
+Here we have the list of all the error codes that are available to us.
+
+356
+00:31:27,360 --> 00:31:32,680
+Really easy for me to understand and really easy for AI to understand.
+
+357
+00:31:33,960 --> 00:31:39,280
+This is the JSON that we get back. It gives us a nice little UUID so we can identify the error.
+
+358
+00:31:39,840 --> 00:31:45,540
+We have the server error code which should line up exactly with the HTTP response status code.
+
+359
+00:31:46,640 --> 00:31:47,640
+And we have a reason.
+
+360
+00:31:48,940 --> 00:31:52,480
+Here's what the error response looks like in the OpenAPI document.
+
+361
+00:31:53,620 --> 00:32:00,040
+Here's the generated code. Now, this works,
+
+362
+00:32:00,420 --> 00:32:07,040
+this worked pretty nicely. Most of these calls made total sense, made sense to
+
+363
+00:32:07,040 --> 00:32:11,380
+me, made sense to AI. But then, there was one call I had an issue with.
+
+364
+00:32:14,760 --> 00:32:17,720
+This one. And yes, I filed the feedback on it.
+
+365
+00:32:18,340 --> 00:32:21,480
+Discover all user identities gives a 500 error.
+
+366
+00:32:21,480 --> 00:32:27,660
+And I stepped along this. I deep dived. And not only does this not
+
+367
+00:32:27,660 --> 00:32:33,340
+work with CloudKit web services, it actually doesn't work with CloudKit JS.
+
+368
+00:32:33,600 --> 00:32:36,480
+Because CloudKit JS basically uses CloudKit web services.
+
+369
+00:32:37,300 --> 00:32:43,140
+So, yeah. I uploaded this report. I mean, I think you can't, I think Discover
+
+370
+00:32:43,140 --> 00:32:48,620
+all user identities is like deprecated. You can't even use it in CloudKit framework.
+
+371
+00:32:48,620 --> 00:32:52,400
+But it's still documented on CloudKit web services.
+
+372
+00:32:52,800 --> 00:32:58,340
+So, I did the right thing and good Apple citizen does and file the feedback
+
+373
+00:32:58,340 --> 00:33:00,180
+right there.
+
+374
+00:33:01,600 --> 00:33:05,060
+So, that was the only call that was like, didn't work.
+
+375
+00:33:05,820 --> 00:33:06,960
+But it kind of makes sense.
+
+376
+00:33:08,480 --> 00:33:13,900
+So, let's talk about deploying it. How am I going to do this with like Bushel, for instance?
+
+377
+00:33:14,040 --> 00:33:20,000
+How am I going to run like some sort of cron job on a GitHub action?
+
+378
+00:33:21,380 --> 00:33:26,720
+And then you can apply this to any cron job type scheduler.
+
+379
+00:33:28,300 --> 00:33:34,620
+So, I set up my secrets. I only have like the private key in here because or not, excuse me,
+
+380
+00:33:34,640 --> 00:33:38,160
+the web auth token because I use this for integration tests.
+
+381
+00:33:38,780 --> 00:33:43,060
+But you can do the private key, you can actually paste it in or if you want to, you can
+
+382
+00:33:43,060 --> 00:33:49,920
+base64-encode it if that's easier. And then I set up an action with
+
+383
+00:33:49,920 --> 00:33:55,920
+cron schedule and then I refactor this into a separate GitHub action.
+
+384
+00:33:58,120 --> 00:34:03,800
+And the GitHub action takes in the environment, container ID, the private
+
+385
+00:34:03,800 --> 00:34:10,720
+key and the key ID from CloudKit. It then tries to download the pre-built binary
+
+386
+00:34:10,720 --> 00:34:14,200
+that was already built in Swift. If it's there, great.
+
+387
+00:34:14,300 --> 00:34:21,200
+If it isn't, it'll build it and then I go ahead and I take that binary
+
+388
+00:34:21,200 --> 00:34:27,460
+and I run it on a Ubuntu box from GitHub.
+
+389
+00:34:28,520 --> 00:34:33,440
+You can see there, we can pass in, it uses a swift-configuration, another great library you
+
+390
+00:34:33,440 --> 00:34:40,020
+should take advantage of that uses either environment variables or arguments to do that.
+
+391
+00:34:40,760 --> 00:34:45,560
+So, this runs on a schedule every so often, it'll look to see if there's new restore images,
+
+392
+00:34:45,720 --> 00:34:50,520
+did Apple post a bug fix on one of their OS's, did they post a new beta?
+
+393
+00:34:52,300 --> 00:34:53,220
+Let's see if this works.
+
+394
+00:34:55,420 --> 00:35:01,560
+And there we go. We have a list of basically every version available, whether it's
+
+395
+00:35:01,560 --> 00:35:05,860
+signed or unsigned, and if it's unsigned, you pretty much can't do anything with it.
+
+396
+00:35:07,660 --> 00:35:09,660
+But, there you go. So, what's next?
+
+397
+00:35:11,160 --> 00:35:16,700
+We have some GitHub issues, but it's pretty much feature complete as far as lining up with
+
+398
+00:35:16,700 --> 00:35:17,700
+CloudKit web services.
+
+399
+00:35:19,080 --> 00:35:22,620
+But, if you want to help, it's all on GitHub.
+
+400
+00:35:24,060 --> 00:35:25,080
+Just to recap,
+
+401
+00:35:26,540 --> 00:35:32,180
+we talked about what CloudKit is, why would anybody want to use CloudKit web services,
+
+402
+00:35:33,240 --> 00:35:33,900
+OpenAPI,
+
+403
+00:35:35,820 --> 00:35:42,220
+how I use AI to build the abstraction authentication, authentication,
+
+404
+00:35:43,200 --> 00:35:47,940
+polymorphism, error handling, and GitHub deployment.
+
+405
+00:35:48,600 --> 00:35:50,540
+One more thing, I have to plug myself.
+
+406
+00:35:53,960 --> 00:35:57,320
+Take a look at my apps, I have the stickers out there in the front.
+
+407
+00:35:58,260 --> 00:36:02,820
+Bushel is available on the Mac App Store, I'm hoping to do some really big upgrades to it
+
+408
+00:36:02,820 --> 00:36:08,700
+for macOS 27, eventually. And, I'd love you to try out my new
+
+409
+00:36:08,700 --> 00:36:12,420
+Passive Timer, if you do any breathing work or meditation.
+
+410
+00:36:13,160 --> 00:36:17,940
+It's available on TestFlight, it's available on Apple Watch for OS 26 and up.
+
+411
+00:36:18,760 --> 00:36:19,240
+Lastly,
+
+412
+00:36:21,120 --> 00:36:27,620
+my company is BrightDigit, definitely check it out, I have a podcast, and I am looking for work,
+
+413
+00:36:27,760 --> 00:36:34,700
+so I do iPhone development, that's my poor icon for an iPhone fold, which we don't
+
+414
+00:36:34,700 --> 00:36:40,280
+even know what they look like. I do anything in Swift, so if you're looking for
+
+415
+00:36:40,280 --> 00:36:43,300
+help with that, let me know.
+
+416
+00:36:46,040 --> 00:36:51,160
+There's my QR code, there's a link to the repo, it has notes of everything in this talk.
+
+417
+00:36:51,520 --> 00:36:52,340
+Thank you so much.
+
+418
+00:36:59,280 --> 00:37:03,740
+And Leo's often given the white code, and the future has podcasts.
+
+419
+00:37:04,060 --> 00:37:08,900
+He interviews between people long form, talk about sort of what's the latest and what's
+
+420
+00:37:08,900 --> 00:37:15,520
+the best way to reduce things in Swift, and he tells you that as it's 96, he'll be able
+
+421
+00:37:15,520 --> 00:37:15,960
+to call.
+
+422
+00:37:17,280 --> 00:37:17,720
+Questions?
+
+423
+00:37:19,800 --> 00:37:24,860
+Three people have a chance to move between rooms, so we'll start the next one in a couple
+
+424
+00:37:24,860 --> 00:37:25,840
+minutes. Thank you. Thank you.
+
+425
+00:37:34,540 --> 00:37:40,840
+Thank you so much.
+
+426
+00:37:40,840 --> 00:37:44,260
+Really interesting presentation, so really appreciate it.
+
+427
+00:37:44,260 --> 00:37:48,000
+You mentioned bearer tokens.
+
+428
+00:37:48,000 --> 00:38:02,000
+Do you have any kind of option to configure authentication via a third-party authentication
+
+429
+00:38:02,000 --> 00:38:02,500
+server?
+
+430
+00:38:18,000 --> 00:38:26,000
+Yeah, there's, um, there's Sign in with Apple, Sign in with Google, if you want to use Google,
+
+431
+00:38:26,000 --> 00:38:33,000
+is that what you were asking? Yep, yeah, there's, there's libraries for that.
+
+432
+00:38:33,000 --> 00:38:37,000
+I can find them out if you can find them. Yeah.
