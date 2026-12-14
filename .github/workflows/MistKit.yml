@@ -61,7 +61,7 @@ jobs:
         run: |
           if [[ "${{ steps.check.outputs.full }}" == "true" ]]; then
             echo 'ubuntu-os=["noble","jammy"]' >> "$GITHUB_OUTPUT"
-            echo 'ubuntu-swift=[{"version":"6.1"},{"version":"6.2"},{"version":"6.3"},{"version":"6.4","image":"swiftlang/swift:nightly-6.4.x"}]' >> "$GITHUB_OUTPUT"
+            echo 'ubuntu-swift=[{"version":"6.1"},{"version":"6.2"},{"version":"6.3"},{"version":"6.4"}]' >> "$GITHUB_OUTPUT"
             echo 'ubuntu-type=["","wasm","wasm-embedded"]' >> "$GITHUB_OUTPUT"
           else
             echo 'ubuntu-os=["noble"]' >> "$GITHUB_OUTPUT"
@@ -73,7 +73,7 @@ jobs:
     name: Build on Ubuntu
     needs: configure
     runs-on: ubuntu-latest
-    container: ${{ matrix.swift.image && format('{0}-{1}', matrix.swift.image, matrix.os) || format('swift:{0}-{1}', matrix.swift.version, matrix.os) }}
+    container: swift:${{ matrix.swift.version }}-${{ matrix.os }}
     if: ${{ !contains(github.event.head_commit.message, 'ci skip') }}
     strategy:
       fail-fast: false
@@ -86,12 +86,6 @@ jobs:
           - swift: { version: "6.1" }
             type: "wasm"
           - swift: { version: "6.1" }
-            type: "wasm-embedded"
-          # Swift nightly publishes no matching Wasm SDK snapshot, so the 6.4
-          # entry builds SPM only.
-          - swift: { version: "6.4", image: "swiftlang/swift:nightly-6.4.x" }
-            type: "wasm"
-          - swift: { version: "6.4", image: "swiftlang/swift:nightly-6.4.x" }
             type: "wasm-embedded"
     steps:
       - uses: actions/checkout@v6
@@ -225,20 +219,20 @@ jobs:
   # Minimal macOS builds — always runs (SPM + iOS)
   build-macos:
     name: Build on macOS
-    runs-on: macos-26
+    runs-on: xcode-27
     if: ${{ !contains(github.event.head_commit.message, 'ci skip') }}
     strategy:
       fail-fast: false
       matrix:
         include:
           # SPM build
-          - xcode: "/Applications/Xcode_26.6.app"
+          - xcode: "/Applications/Xcode_27.2.app"
 
           # iOS build
           - type: ios
-            xcode: "/Applications/Xcode_26.6.app"
-            deviceName: "iPhone 17 Pro"
-            osVersion: "26.5"
+            xcode: "/Applications/Xcode_27.2.app"
+            deviceName: "iPhone 18 Pro"
+            osVersion: "27.2"
             download-platform: true
     steps:
       - uses: actions/checkout@v6
@@ -274,60 +268,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Additional SPM Xcode versions (older toolchains for compat)
-          - runs-on: macos-15
-            xcode: "/Applications/Xcode_16.4.app"
-          - runs-on: macos-15
-            xcode: "/Applications/Xcode_16.3.app"
-
-          # macOS
-          - type: macos
-            runs-on: macos-26
-            xcode: "/Applications/Xcode_26.6.app"
-
-          # iOS — older Xcode for backward compat
-          - type: ios
-            runs-on: macos-15
-            xcode: "/Applications/Xcode_16.3.app"
-            deviceName: "iPhone 16"
-            osVersion: "18.4"
-            download-platform: true
-
-          # watchOS
-          - type: watchos
-            runs-on: macos-26
-            xcode: "/Applications/Xcode_26.6.app"
-            deviceName: "Apple Watch Ultra 3 (49mm)"
-            osVersion: "26.5"
-            download-platform: true
-
-          # tvOS
-          - type: tvos
-            runs-on: macos-26
-            xcode: "/Applications/Xcode_26.6.app"
-            deviceName: "Apple TV"
-            osVersion: "26.5"
-            download-platform: true
-
-          # visionOS
-          - type: visionos
-            runs-on: macos-26
-            xcode: "/Applications/Xcode_26.6.app"
-            deviceName: "Apple Vision Pro"
-            osVersion: "26.5"
-            download-platform: true
-
-          # ── Xcode 27 (preview image, beta toolchain) ─────────────────────
-          # `runs-on: xcode-27` is its own image label, not a macos-NN one, and
-          # is marked Preview in actions/runner-images. As of the 2026-11-04
-          # image it ships Xcode 27.0, 27.1 (default) and 27.2; these lanes pin
-          # /Applications/Xcode_27.2.app, whose simulator runtimes are 27.2 for
-          # every platform. 27.2 renamed the devices: iPhone 18 Pro, Apple Watch
-          # Ultra 4 (49mm), Apple TV 4K (4th generation).
+          # ── Xcode 27.2 ──────────────────────────────────────────────────
+          # `runs-on: xcode-27` ships Xcode 27.0, 27.1 (default) and 27.2;
+          # these lanes pin /Applications/Xcode_27.2.app, whose simulator
+          # runtimes are 27.2 for every platform.
           #
           # tvOS uses "Apple TV 4K (4th generation)" — this image has no plain
-          # "Apple TV" device, unlike macos-26 above. A wrong device name fails
-          # the simulator boot outright.
+          # "Apple TV" device. A wrong device name fails the simulator boot
+          # outright.
           - type: macos
             runs-on: xcode-27
             xcode: "/Applications/Xcode_27.2.app"
