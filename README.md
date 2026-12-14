@@ -640,6 +640,11 @@ MistKit is released under the MIT License. See [LICENSE](LICENSE) for details.
 - [x] [`Hashable` / `Identifiable` record value types](https://github.com/brightdigit/MistKit/issues/501) ✅
 - [x] [Server-to-server signing of body-less requests](https://github.com/brightdigit/MistKit/issues/507) ✅
 
+### v1.0.0-beta.7
+
+- [x] [Add `records/modify`, `records/query`, and JSON mismatch tests for `*_LIST` tags](https://github.com/brightdigit/MistKit/issues/509) ✅
+- [x] [CI: test only `xcode-27` / Xcode 27.2 on macOS and switch from Swift 6.4 nightly to released Swift 6.4](https://github.com/brightdigit/MistKit/pull/521) ✅
+
 ### v1.1.0
 
 - [ ] [Add CloudKit Schema Management APIs (cktool/cktooljs functionality)](https://github.com/brightdigit/MistKit/issues/135) *(schema export shipped in 1.0.0-beta.6)*
