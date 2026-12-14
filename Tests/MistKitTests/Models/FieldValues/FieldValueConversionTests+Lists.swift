@@ -683,6 +683,34 @@ extension FieldValueConversionTests {
       #endif
     }
 
+    @Test("*_LIST tag with mismatched JSON array element throws typeValueMismatch")
+    internal func jsonListElementKindMismatchThrows() {
+      #if !(os(Windows) && compiler(>=6.2) && compiler(<6.3))
+        guard #available(macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, *) else {
+          Issue.record("FieldValue is not available on this operating system.")
+          return
+        }
+        let mismatchedPayloads = [
+          #"{"value": [1, 2], "type": "STRING_LIST"}"#,
+          #"{"value": ["not-an-int"], "type": "INT64_LIST"}"#,
+          #"{"value": ["not-a-ref"], "type": "REFERENCE_LIST"}"#,
+        ]
+        Self.withSuppressedConversionAssert {
+          for json in mismatchedPayloads {
+            #expect(throws: ConversionError.self) {
+              let response = try JSONDecoder().decode(
+                Components.Schemas.FieldValueResponse.self,
+                from: Data(json.utf8)
+              )
+              _ = try FieldValue(response, fieldName: "field")
+            }
+          }
+        }
+      #else
+        Issue.record("Omitted on Windows × Swift 6.2 (MistKitTests emit tip-over).")
+      #endif
+    }
+
     @Test("Homogeneous list JSON Codable round-trips for non-bytes kinds")
     internal func listCodableRoundTrip() throws {
       #if !(os(Windows) && compiler(>=6.2) && compiler(<6.3))
