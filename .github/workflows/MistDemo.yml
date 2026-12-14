@@ -60,14 +60,11 @@ jobs:
       - id: matrix
         name: Build matrix values
         run: |
-          # MistDemo declares swift-tools-version: 6.4 (MistKitConfiguration).
-          # Swift 6.4 has no release toolchain yet, so only the nightly image can
-          # parse the manifest — no 6.2/6.3 lanes (same constraint as
-          # Packages/MistKitConfiguration and examples.yml).
-          SWIFT='[{"version":"6.4","image":"swiftlang/swift:nightly-6.4.x"}]'
+          # MistDemo declares swift-tools-version: 6.4 (MistKitConfiguration),
+          # so only Swift 6.4 can parse the manifest — no 6.2/6.3 lanes.
+          SWIFT='[{"version":"6.4"}]'
           if [[ "${{ steps.check.outputs.full }}" == "true" ]]; then
             echo 'ubuntu-os=["noble","jammy"]' >> "$GITHUB_OUTPUT"
-            # Wasm SDK snapshots are not published for the 6.4 nightly — SPM only.
             echo 'ubuntu-type=[""]' >> "$GITHUB_OUTPUT"
           else
             echo 'ubuntu-os=["noble"]' >> "$GITHUB_OUTPUT"
@@ -79,7 +76,7 @@ jobs:
     name: Build on Ubuntu
     needs: configure
     runs-on: ubuntu-latest
-    container: ${{ matrix.swift.image && format('{0}-{1}', matrix.swift.image, matrix.os) || format('swift:{0}-{1}', matrix.swift.version, matrix.os) }}
+    container: swift:${{ matrix.swift.version }}-${{ matrix.os }}
     if: ${{ !contains(github.event.head_commit.message, 'ci skip') }}
     strategy:
       fail-fast: false
@@ -87,13 +84,6 @@ jobs:
         os: ${{ fromJSON(needs.configure.outputs.ubuntu-os) }}
         swift: ${{ fromJSON(needs.configure.outputs.ubuntu-swift) }}
         type: ${{ fromJSON(needs.configure.outputs.ubuntu-type) }}
-        exclude:
-          # Swift nightly publishes no matching Wasm SDK snapshot, so the 6.4
-          # entry builds SPM only.
-          - swift: { version: "6.4", image: "swiftlang/swift:nightly-6.4.x" }
-            type: "wasm"
-          - swift: { version: "6.4", image: "swiftlang/swift:nightly-6.4.x" }
-            type: "wasm-embedded"
     steps:
       - uses: actions/checkout@v6
       - uses: brightdigit/swift-build@v1
