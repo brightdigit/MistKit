@@ -1,3 +1,10 @@
+## 1.0.0-beta.7
+
+* Tests: add `records/modify`, `records/query`, and JSON mismatch coverage for `*_LIST` tags (#509) by @leogdion in https://github.com/brightdigit/MistKit/pull/520
+* CI: test only `xcode-27` (`/Applications/Xcode_27.2.app`) on macOS, update CodeQL to `xcode-27` (`swift build --disable-sandbox`), and switch from Swift `6.4` nightly to released Swift `6.4` (`6.4.3` for static Linux) by @leogdion in https://github.com/brightdigit/MistKit/pull/521
+
+**Full Changelog**: https://github.com/brightdigit/MistKit/compare/1.0.0-beta.6...1.0.0-beta.7
+
 ## 1.0.0-beta.6
 
 * **Breaking:** `FieldValue`'s `Codable` now encodes and decodes only the CloudKit field dictionary with its type, `{"value": …, "type": …}` (`WireFieldValue` with `.always` tagging), so every kind round-trips (TIMESTAMP, BYTES, whole-valued DOUBLE, empty lists). Bare JSON values (`"Hi"`, `5`, `[…]`) and untagged dictionaries are now decoding errors, and JSON written by earlier versions' untagged encoding (e.g. an encoded `RecordInfo`) no longer decodes. `QueryDescriptor.Condition` uses plain `Codable`; its saved format is unchanged. CloudKit requests and responses are unaffected (`FieldValueRequest` / `FieldValueResponse`). MistDemo's web API and JSON output use the tagged shape. Migration: re-encode any `FieldValue` / `RecordInfo` JSON you persisted with an earlier version, or produce the tagged shape with `WireFieldValue` / `WireRecord` (#511) by @leogdion in https://github.com/brightdigit/MistKit/pull/511

@@ -19,9 +19,8 @@ jobs:
     name: Test ${{ matrix.example }} on Ubuntu
     runs-on: ubuntu-latest
     # MistDemo / SwoopMistKit / MistKitConfiguration all declare
-    # swift-tools-version: 6.4. Swift 6.4 has no release image yet — use the
-    # nightly (same pin as the subrepos).
-    container: ${{ matrix.container }}
+    # swift-tools-version: 6.4.
+    container: swift:6.4-noble
     if: ${{ !contains(github.event.head_commit.message, 'ci skip') }}
     strategy:
       fail-fast: false
@@ -29,13 +28,10 @@ jobs:
         include:
           - example: MistDemo
             path: Examples/MistDemo
-            container: swiftlang/swift:nightly-6.4.x-noble
           - example: SwoopMistKit
             path: Examples/SwoopMistKit
-            container: swiftlang/swift:nightly-6.4.x-noble
           - example: MistKitConfiguration
             path: Packages/MistKitConfiguration
-            container: swiftlang/swift:nightly-6.4.x-noble
 
     steps:
       - name: Checkout
